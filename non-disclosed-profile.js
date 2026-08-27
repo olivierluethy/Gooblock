@@ -51,9 +51,11 @@ function nonDisclosedProfile() {
   if (bres) {
     bres.remove();
   }
-  /* Right side recommendations blocking */
+  /* Right side recommendations blocking (skipped when correlations are kept, #1) */
+  const showCorrelations =
+    typeof gooblockSettings !== "undefined" && gooblockSettings.showCorrelations;
   let overview = document.getElementById("kp-wp-tab-overview");
-  if (overview) {
+  if (overview && !showCorrelations) {
     Array.from(overview.children).forEach((child) => {
       // Check if both conditions are true
       if (

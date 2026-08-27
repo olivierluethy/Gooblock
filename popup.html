@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gooblock</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        width: 260px;
+        margin: 0;
+        padding: 14px 16px;
+        color: #202124;
+      }
+      h1 {
+        font-size: 15px;
+        margin: 0 0 4px;
+      }
+      p.hint {
+        font-size: 12px;
+        color: #5f6368;
+        margin: 0 0 12px;
+      }
+      label.row {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        font-size: 13px;
+        margin: 10px 0;
+        cursor: pointer;
+      }
+      label.row span small {
+        display: block;
+        color: #5f6368;
+        font-size: 11px;
+      }
+      input[type="checkbox"] {
+        margin-top: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Gooblock</h1>
+    <p class="hint">Choose what to keep visible on a person's Google page.</p>
+
+    <label class="row">
+      <input type="checkbox" id="showCorrelations" />
+      <span>
+        Show correlations
+        <small>Keep related people / entities (e.g. a team's players).</small>
+      </span>
+    </label>
+
+    <label class="row">
+      <input type="checkbox" id="showNews" />
+      <span>
+        Show news
+        <small>Keep the Google News section instead of decluttering it.</small>
+      </span>
+    </label>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

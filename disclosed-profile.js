@@ -107,7 +107,15 @@ function disclosedProfile() {
     "kp-wp-tab-RelatedEntities",
   ];
 
-  parts.forEach((partId) => {
+  // Issue #1: when the user opts to keep correlations, don't strip the
+  // related-entities panel (this also covers a club's suggested players, #3).
+  const showCorrelations =
+    typeof gooblockSettings !== "undefined" && gooblockSettings.showCorrelations;
+  const activeParts = showCorrelations
+    ? parts.filter((p) => p !== "kp-wp-tab-RelatedEntities")
+    : parts;
+
+  activeParts.forEach((partId) => {
     let part = document.getElementById(partId);
     if (part && part.children.length > 1) {
       part = part.children[1];
@@ -159,20 +167,22 @@ function disclosedProfile() {
     }
   });
 
-  /* Remove related people */
-  const comp = document.querySelector(
-    [5, 6].map((n) => `div[role='complementary']:nth-child(${n})`).join(", ")
-  );
+  /* Remove related people (skipped when the user chose to keep correlations) */
+  if (!showCorrelations) {
+    const comp = document.querySelector(
+      [5, 6].map((n) => `div[role='complementary']:nth-child(${n})`).join(", ")
+    );
 
-  if (comp) {
-    Array.from(comp.children).forEach((child) => {
-      if (
-        child.querySelector('div[aria-level="3"][role="heading"]') &&
-        child.querySelector('div[role="list"]') &&
-        child.querySelector('div[role="listitem"]')
-      ) {
-        child.remove();
-      }
-    });
+    if (comp) {
+      Array.from(comp.children).forEach((child) => {
+        if (
+          child.querySelector('div[aria-level="3"][role="heading"]') &&
+          child.querySelector('div[role="list"]') &&
+          child.querySelector('div[role="listitem"]')
+        ) {
+          child.remove();
+        }
+      });
+    }
   }
 }
