@@ -3,7 +3,9 @@
   "name": "Gooblock: Search Shield for Google Search",
   "description": "A Chromium-based browser extension designed to help you stay focused by blocking distractions in Google Search.",
   "version": "1.0.5",
-  "permissions": [],
+  "permissions": [
+    "storage"
+  ],
   "icons": {
     "16": "icon/icon16.png",
     "48": "icon/icon48.png",
@@ -399,6 +401,7 @@
         "*://www.google.pe/*"
       ],
       "js": [
+        "settings.js",
         "disclosed-profile.js",
         "non-disclosed-profile.js",
         "searchFieldClearence.js",
@@ -407,5 +410,8 @@
         "main.js"
       ]
     }
-  ]
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
 }

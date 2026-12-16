@@ -38,7 +38,12 @@ const intervalId = setInterval(() => {
       um zwischen Hauptseite und News zu unterscheiden. 
       */
       if (typeof news === "function") {
-        news();
+        // Issue #1: keep the news section intact when the user opted in.
+        const showNews =
+          typeof gooblockSettings !== "undefined" && gooblockSettings.showNews;
+        if (!showNews) {
+          news();
+        }
       } else {
         console.warn("Function 'news' is not defined");
       }
